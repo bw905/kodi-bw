@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="Custom2Widgets">
+        <include content="WidgetListEpisodes">
+            <param name="content_path" value="$VAR[Custom2ContentVar]"/>
+            <param name="widget_header" value="Trakt/Real-Debrid"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="24011"/>
+            <param name="always_visible" value="true"/>
+        </include>
+    </include>
+</includes>

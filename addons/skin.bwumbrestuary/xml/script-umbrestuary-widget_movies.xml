@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="MovieWidgets">
+        <include content="WidgetListCategoryStacked">
+            <param name="content_path" value="plugin://plugin.video.umbrella/?action=mymovieNavigator&amp;folderName=My+Movies"/>
+            <param name="widget_header" value="My Movies"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="19011"/>
+        </include>
+        <include content="WidgetListLandscapeStacked">
+            <param name="content_path" value="$INFO[Window(Home).Property(umbrestuary.19011.path)]"/>
+            <param name="widget_header" value="$INFO[Window(Home).Property(umbrestuary.19011.label)]"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="190111"/>
+        </include>
+    </include>
+</includes>

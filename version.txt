@@ -1,6 +1,6 @@
-APP_NAME Kodi
-COMPANY_NAME Kodi Foundation
-DEV_NAME Team Kodi
+APP_NAME Kodi-Bw
+COMPANY_NAME BW905
+DEV_NAME BW905
 ABOUT_WEBSITE https://kodi.tv/about/
 FORUM_WEBSITE https://forum.kodi.tv/
 DOCS_WEBSITE https://kodi.wiki/
@@ -12,7 +12,7 @@ VERSION_TAG
 VERSION_CODE 21.3.0
 ADDON_API 21.3.0
 ADDON_REPOS repository.xbmc.org|https://mirrors.kodi.tv
-APP_PACKAGE org.xbmc.kodi
+APP_PACKAGE com.bw905.kodibw
 PACKAGE_IDENTITY XBMCFoundation.Kodi
 PACKAGE_PUBLISHER C62BD90A-CDD8-477F-96C3-B25992247B97
 PACKAGE_DESCRIPTION Kodi is an open source (GPL) software media center for playing videos, music, pictures, games, and more.

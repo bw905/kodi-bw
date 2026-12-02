@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<advancedsettings version="1">
+    <splash>true</splash>
+    <imageres>720</imageres>
+    <fanartres>1080</fanartres>
+    <network>
+        <curllowspeedtime>20</curllowspeedtime>
+        <curlclienttimeout>15</curlclienttimeout>
+        <disablehttp2>false</disablehttp2>
+    </network>
+    <videolibrary>
+        <backgroundupdate>true</backgroundupdate>
+    </videolibrary>
+</advancedsettings>

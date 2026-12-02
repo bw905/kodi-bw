@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window type="dialog" id="1125">
+	<defaultcontrol always="true">11251</defaultcontrol>
+	<include>Animation_DialogPopupOpenClose</include>
+	<onunload condition="!String.IsEmpty(Window(home).Property(SideMenuDirty))">ReloadSkin()</onunload>
+	<onunload condition="!String.IsEmpty(Window(home).Property(SideMenuDirty))">ClearProperty(SideMenuDirty,home)</onunload>
+	<controls>
+		<control type="group">
+			<centerleft>50%</centerleft>
+			<centertop>50%</centertop>
+			<width>900</width>
+			<height>660</height>
+			<animation effect="fade" time="200">VisibleChange</animation>
+			<include content="DialogBackgroundCommons">
+				<param name="width" value="900" />
+				<param name="height" value="660" />
+				<param name="header_label" value="$VAR[SelectedSlotHeaderLabel]" />
+				<param name="header_id" value="1" />
+				<param name="diffusetexture" value="masks/landscape-502.png" />
+			</include>
+			<control type="group" id="11250">
+				<left>35</left>
+				<top>90</top>
+				<control type="grouplist" id="11251">
+					<width>830</width>
+					<height>540</height>
+					<itemgap>0</itemgap>
+					<onup>11251</onup>
+					<ondown>11251</ondown>
+					<orientation>vertical</orientation>
+
+					<!-- MOVE UP BUTTON -->
+					<control type="button" id="112501">
+						<width>830</width>
+						<include>DialogSettingButton</include>
+						<label>Move Up ▲</label>
+						<label2>[B]Slot $INFO[Window(home).Property(SelectedSlotNum)][/B]</label2>
+						<onclick>RunScript(special://skin/scripts/reorder.py,up,$INFO[Window(home).Property(SelectedSlotNum)])</onclick>
+						<visible>!String.IsEqual(Window(home).Property(SelectedSlotNum),1)</visible>
+					</control>
+
+					<!-- MOVE DOWN BUTTON -->
+					<control type="button" id="112502">
+						<width>830</width>
+						<include>DialogSettingButton</include>
+						<label>Move Down ▼</label>
+						<label2>[B]Slot $INFO[Window(home).Property(SelectedSlotNum)][/B]</label2>
+						<onclick>RunScript(special://skin/scripts/reorder.py,down,$INFO[Window(home).Property(SelectedSlotNum)])</onclick>
+						<visible>!String.IsEqual(Window(home).Property(SelectedSlotNum),9)</visible>
+					</control>
+
+					<!-- ENABLED IN SIDE MENU -->
+					<control type="radiobutton" id="112503">
+						<width>830</width>
+						<radioposx>720</radioposx>
+						<include>DialogSettingButton</include>
+						<label>Enabled in Side Menu</label>
+						<selected>$VAR[SelectedSlotIsEnabled]</selected>
+						<onclick>$VAR[SelectedSlotToggleVisAction]</onclick>
+						<onclick>SetProperty(SideMenuDirty,1,home)</onclick>
+					</control>
+
+					<!-- DISPLAY STYLE: GRID VS RIBBON -->
+					<control type="button" id="112504">
+						<width>830</width>
+						<include>DialogSettingButton</include>
+						<label>Display Style</label>
+						<label2>[B]$VAR[SelectedSlotStyleLabel][/B]</label2>
+						<onclick>$VAR[SelectedSlotToggleStyleAction]</onclick>
+						<onclick>SetProperty(SideMenuDirty,1,home)</onclick>
+					</control>
+
+					<!-- THUMBNAIL TYPE -->
+					<control type="button" id="112505">
+						<width>830</width>
+						<include>DialogSettingButton</include>
+						<label>Thumbnail / Card Type</label>
+						<label2>[B]$VAR[SelectedSlotThumbLabel][/B]</label2>
+						<onclick>RunScript(special://skin/scripts/reorder.py,cycle_thumb,$INFO[Window(home).Property(SelectedSlotItem)])</onclick>
+						<onclick>SetProperty(SideMenuDirty,1,home)</onclick>
+					</control>
+
+					<!-- RENAME DISPLAY LABEL -->
+					<control type="button" id="112506">
+						<width>830</width>
+						<include>DialogSettingButton</include>
+						<label>Rename Display Label</label>
+						<label2>[B]$VAR[SelectedSlotCustomLabelText][/B]</label2>
+						<onclick>$VAR[SelectedSlotRenameAction]</onclick>
+					</control>
+
+					<!-- RESET DISPLAY LABEL (ONLY IF CUSTOM LABEL IS SET) -->
+					<control type="button" id="112507">
+						<width>830</width>
+						<include>DialogSettingButton</include>
+						<label>   - Reset Display Label to Default</label>
+						<onclick>$VAR[SelectedSlotResetLabelAction]</onclick>
+						<visible>!String.IsEmpty($VAR[SelectedSlotCustomLabelOnly])</visible>
+					</control>
+
+					<!-- MANAGE UMBRELLA WIDGETS -->
+					<control type="button" id="112508">
+						<width>830</width>
+						<include>DialogSettingButton</include>
+						<label>Manage Umbrella Widgets</label>
+						<label2>[B]Browse / Set Paths[/B]</label2>
+						<onclick>$VAR[SelectedSlotManageWidgetsAction]</onclick>
+					</control>
+
+					<!-- DONE / CLOSE -->
+					<control type="button" id="112509">
+						<width>830</width>
+						<include>DialogSettingButton</include>
+						<label>[B]Done[/B]</label>
+						<onclick>Dialog.Close(1125)</onclick>
+					</control>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

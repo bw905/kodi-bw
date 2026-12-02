@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="DiscoverTVWidgets">
+        <include content="WidgetListCategoryStacked">
+            <param name="content_path" value="plugin://plugin.video.umbrella/?action=tvNavigator&amp;folderName=Discover+TV+Shows"/>
+            <param name="widget_header" value="Discover TV Shows"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="30011"/>
+        </include>
+    </include>
+</includes>

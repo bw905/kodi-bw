@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="ProgressShowsWidgets">
+        <include content="WidgetListBigPoster">
+            <param name="content_path" value="$VAR[ProgressShowsContentVar]"/>
+            <param name="widget_header" value="Progress Shows"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="27011"/>
+            <param name="always_visible" value="true"/>
+        </include>
+    </include>
+</includes>

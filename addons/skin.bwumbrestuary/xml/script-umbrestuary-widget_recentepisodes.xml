@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="RecentEpisodesWidgets">
+        <include content="WidgetListEpisodes">
+            <param name="content_path" value="plugin://plugin.video.umbrella/?action=calendar&amp;url=mycalendarRecent&amp;folderName=Recent+Episodes"/>
+            <param name="widget_header" value="Recent Episodes"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="26011"/>
+        </include>
+    </include>
+</includes>

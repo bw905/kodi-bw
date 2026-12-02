@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="SearchHistory">
+        <item>
+            <label>$NUMBER[mythic quest]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[r j decker]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[super troopers]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[bobs burgers]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[saturday night live]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[boston blue]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[valley of the dolls]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[the middle]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[festival express]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[johnny carson]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[cher show]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[marvel cinematic universe]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[gemstones]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[meshes of]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[bad monkey]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[blue bloods]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[luis]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[black rabbit]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[it's always sunny in philadelphia]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[free bert]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[tulsa king]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[chair company]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[hilarious house of frightenstein]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[last one laughing]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+        <item>
+            <label>$NUMBER[mid century modern]</label>
+            <onclick>RunScript(script.umbrestuary.helper,mode=re_search)</onclick>
+        </item>
+    </include>
+</includes>

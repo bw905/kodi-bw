@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="BasedOnRecentWidgets">
+        <include content="WidgetListPoster">
+            <param name="content_path" value="plugin://plugin.video.umbrella/?action=tvshows&amp;url=traktbasedonrecent&amp;folderName=Based+on+Recently+Watched"/>
+            <param name="widget_header" value="Based on Recently Watched"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="29011"/>
+        </include>
+    </include>
+    <include name="BasedOnRecentGridWidgets">
+        <include content="WidgetGridEpisodes">
+            <param name="content_path" value="plugin://plugin.video.umbrella/?action=tvshows&amp;url=traktbasedonrecent&amp;folderName=Based+on+Recently+Watched"/>
+            <param name="widget_header" value="Based on Recently Watched"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="29050"/>
+        </include>
+    </include>
+</includes>

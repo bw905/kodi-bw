@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="skin.bwumbrestuary" version="1.0.2" name="BW Umbrestuary"
+	provider-name="bw905, Ivar Brandt">
+	<requires>
+		<import addon="xbmc.gui" version="5.17.0" />
+		<import addon="script.umbrestuary.helper" />
+	</requires>
+	<extension point="xbmc.gui.skin" debugging="false">
+		<res width="1920" height="1440" aspect="4:3" default="false" folder="xml" />
+		<res width="1920" height="1280" aspect="3:2" default="false" folder="xml" />
+		<res width="1920" height="1200" aspect="16:10" default="false" folder="xml" />
+		<res width="2040" height="1080" aspect="17:9" default="false" folder="xml" />
+		<res width="1920" height="1080" aspect="16:9" default="true" folder="xml" />
+		<res width="2560" height="1080" aspect="21:9" default="false" folder="xml" />
+		<res width="2338" height="1080" aspect="19.5:9" default="false" folder="xml" />
+		<res width="2160" height="1080" aspect="18:9" default="false" folder="xml" />
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<platform>all</platform>
+		<license>CC BY-SA 4.0, GNU GENERAL PUBLIC LICENSE Version 2.0</license>
+		<forum>http://forum.kodi.tv/</forum>
+		<source>https://github.com/bw905/bw905.github.io</source>
+		<assets>
+			<icon>resources/icon.png</icon>
+			<fanart>resources/fanart.jpg</fanart>
+		</assets>
+		<summary lang="en_GB">BW Umbrestuary skin (Estuary MOD)</summary>
+		<summary lang="en_NZ">BW Umbrestuary skin (Estuary MOD)</summary>
+		<summary lang="en_US">BW Umbrestuary skin (Estuary MOD)</summary>
+		<description lang="en_GB">BW Umbrestuary is a modified version of Umbrestuary customized by bw905.</description>
+		<description lang="en_NZ">BW Umbrestuary is a modified version of Umbrestuary customized by bw905.</description>
+		<description lang="en_US">BW Umbrestuary is a modified version of Umbrestuary customized by bw905.</description>
+	</extension>
+</addon>

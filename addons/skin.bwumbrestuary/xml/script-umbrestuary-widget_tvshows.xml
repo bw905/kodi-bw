@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+    <include name="TVShowWidgets">
+        <include content="WidgetListEpisodes">
+            <param name="content_path" value="plugin://plugin.video.umbrella/?action=calendar&amp;url=mycalendarRecent&amp;folderName=Recent+Episodes"/>
+            <param name="widget_header" value="Recent Episodes"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="22011"/>
+        </include>
+        <include content="WidgetListPoster">
+            <param name="content_path" value="plugin://plugin.video.umbrella/?action=tvshows&amp;url=trakttrending_recent&amp;folderName=Trending+Recently+Released+%28Trakt%29"/>
+            <param name="widget_header" value="Trending Recently Released (Trakt)"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="22012"/>
+        </include>
+        <include content="WidgetListPoster">
+            <param name="content_path" value="plugin://plugin.video.umbrella/?action=tvshows&amp;url=tmdbrecentweek&amp;folderName=Trending+this+Week+%28TMDB%29"/>
+            <param name="widget_header" value="Trending this Week (TMDB)"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="22013"/>
+        </include>
+        <include content="WidgetListBigPoster">
+            <param name="content_path" value="plugin://plugin.video.umbrella/?action=shows_progress&amp;url=progresstv&amp;folderName=Progress+Shows"/>
+            <param name="widget_header" value="Progress Shows"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="22014"/>
+        </include>
+        <include content="WidgetListPoster">
+            <param name="content_path" value="plugin://plugin.video.umbrella/?action=tvshows&amp;url=traktbasedonrecent&amp;folderName=Based+on+Recently+Watched+%28Trakt%29"/>
+            <param name="widget_header" value="Based on Recently Watched (Trakt)"/>
+            <param name="widget_target" value="videos"/>
+            <param name="list_id" value="22015"/>
+        </include>
+    </include>
+</includes>
