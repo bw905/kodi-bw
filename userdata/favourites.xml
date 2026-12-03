@@ -1,0 +1,4 @@
+<favourites>
+    <favourite name="[COLOR red]Force Close Kodi[/COLOR]" thumb="special://home/addons/plugin.program.bwbuild/resources/media/maintenance.png">PlayMedia(&quot;plugin://plugin.program.bwbuild/?mode=forceclose&quot;)</favourite>
+    <favourite name="[COLOR limegreen]Clear Cache[/COLOR]" thumb="special://home/addons/plugin.program.bwbuild/resources/media/maintenance.png">PlayMedia(&quot;plugin://plugin.program.bwbuild/?mode=clearcache&quot;)</favourite>
+</favourites>

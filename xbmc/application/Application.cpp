@@ -320,6 +320,56 @@ extern "C" void __stdcall init_emu_environ();
 extern "C" void __stdcall update_emu_environ();
 extern "C" void __stdcall cleanup_emu_environ();
 
+namespace
+{
+void SeedBwUserDataDir(const std::string& srcDir, const std::string& dstDir)
+{
+  CFileItemList items;
+  if (!XFILE::CDirectory::GetDirectory(srcDir, items, "",
+                                       XFILE::DIR_FLAG_NO_FILE_DIRS | XFILE::DIR_FLAG_BYPASS_CACHE))
+    return;
+
+  XFILE::CDirectory::Create(dstDir);
+  for (int i = 0; i < items.Size(); ++i)
+  {
+    const auto& item = items[i];
+    std::string srcPath = item->GetPath();
+    std::string cleanPath = srcPath;
+    URIUtils::RemoveSlashAtEnd(cleanPath);
+    std::string name = URIUtils::GetFileName(cleanPath);
+    if (name.empty() || name == "iOS" || name == "ModeLines_template.xml")
+      continue;
+
+    std::string dstPath = URIUtils::AddFileToFolder(dstDir, name);
+    if (item->m_bIsFolder)
+    {
+      SeedBwUserDataDir(srcPath, dstPath);
+    }
+    else if (!XFILE::CFile::Exists(dstPath))
+    {
+      XFILE::CFile::Copy(srcPath, dstPath);
+    }
+  }
+}
+
+void SeedBwUserDataIfNeeded()
+{
+  const std::string markerPath = "special://masterprofile/.bw_seeded";
+  if (XFILE::CFile::Exists(markerPath))
+    return;
+
+  SeedBwUserDataDir("special://xbmc/userdata/", "special://masterprofile/");
+
+  XFILE::CFile marker;
+  if (marker.OpenForWrite(markerPath, true))
+  {
+    const char ver[] = "2.5.1\n";
+    marker.Write(ver, sizeof(ver) - 1);
+    marker.Close();
+  }
+}
+} // namespace
+
 bool CApplication::Create()
 {
   m_bStop = false;
@@ -355,6 +405,9 @@ bool CApplication::Create()
   appMessenger->RegisterReceiver(&CServiceBroker::GetPlaylistPlayer());
   appMessenger->SetGUIThread(CThread::GetCurrentThreadId());
   appMessenger->SetProcessThread(CThread::GetCurrentThreadId());
+
+  // seed Kodi-Bw default userdata (guisettings, sources, favourites, addon_data) on first boot
+  SeedBwUserDataIfNeeded();
 
   // copy required files
   CUtil::CopyUserDataIfNeeded("special://masterprofile/", "RssFeeds.xml");

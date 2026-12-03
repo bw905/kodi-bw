@@ -1398,7 +1398,7 @@
 
 	<!-- JELLYFIN (31000) -->
 	<include name="JellyfinWidgets">
-		<include content="WidgetListPoster">
+		<include content="WidgetListPoster" condition="System.HasAddon(plugin.video.jellyfin)">
 			<param name="content_path" value="plugin://plugin.video.jellyfin/"/>
 			<param name="widget_header" value="Jellyfin"/>
 			<param name="widget_target" value="videos"/>
@@ -1407,26 +1407,26 @@
 	</include>
 
 	<include name="JellyfinGridWidgets">
-		<include content="WidgetGridPoster" condition="String.IsEqual(Skin.String(ThumbType_jellyfin),poster) | [String.IsEmpty(Skin.String(ThumbType_jellyfin)) + !String.IsEqual(Skin.String(ThumbType_jellyfin),landscape) + !String.IsEqual(Skin.String(ThumbType_jellyfin),card)]">
+		<include content="WidgetGridPoster" condition="System.HasAddon(plugin.video.jellyfin) + [String.IsEqual(Skin.String(ThumbType_jellyfin),poster) | [String.IsEmpty(Skin.String(ThumbType_jellyfin)) + !String.IsEqual(Skin.String(ThumbType_jellyfin),landscape) + !String.IsEqual(Skin.String(ThumbType_jellyfin),card)]]">
 			<param name="content_path" value="plugin://plugin.video.jellyfin/"/>
 			<param name="widget_header" value="Jellyfin"/>
 			<param name="widget_target" value="videos"/>
 			<param name="list_id" value="31050"/>
-			<param name="visible" value="String.IsEqual(Skin.String(ThumbType_jellyfin),poster) | [String.IsEmpty(Skin.String(ThumbType_jellyfin)) + !String.IsEqual(Skin.String(ThumbType_jellyfin),landscape) + !String.IsEqual(Skin.String(ThumbType_jellyfin),card)]"/>
+			<param name="visible" value="System.HasAddon(plugin.video.jellyfin) + [String.IsEqual(Skin.String(ThumbType_jellyfin),poster) | [String.IsEmpty(Skin.String(ThumbType_jellyfin)) + !String.IsEqual(Skin.String(ThumbType_jellyfin),landscape) + !String.IsEqual(Skin.String(ThumbType_jellyfin),card)]]"/>
 		</include>
-		<include content="WidgetGridEpisodes" condition="String.IsEqual(Skin.String(ThumbType_jellyfin),landscape)">
+		<include content="WidgetGridEpisodes" condition="System.HasAddon(plugin.video.jellyfin) + String.IsEqual(Skin.String(ThumbType_jellyfin),landscape)">
 			<param name="content_path" value="plugin://plugin.video.jellyfin/"/>
 			<param name="widget_header" value="Jellyfin"/>
 			<param name="widget_target" value="videos"/>
 			<param name="list_id" value="31051"/>
-			<param name="visible" value="String.IsEqual(Skin.String(ThumbType_jellyfin),landscape)"/>
+			<param name="visible" value="System.HasAddon(plugin.video.jellyfin) + String.IsEqual(Skin.String(ThumbType_jellyfin),landscape)"/>
 		</include>
-		<include content="WidgetGridCard" condition="String.IsEqual(Skin.String(ThumbType_jellyfin),card)">
+		<include content="WidgetGridCard" condition="System.HasAddon(plugin.video.jellyfin) + String.IsEqual(Skin.String(ThumbType_jellyfin),card)">
 			<param name="content_path" value="plugin://plugin.video.jellyfin/"/>
 			<param name="widget_header" value="Jellyfin"/>
 			<param name="widget_target" value="videos"/>
 			<param name="list_id" value="31052"/>
-			<param name="visible" value="String.IsEqual(Skin.String(ThumbType_jellyfin),card)"/>
+			<param name="visible" value="System.HasAddon(plugin.video.jellyfin) + String.IsEqual(Skin.String(ThumbType_jellyfin),card)"/>
 		</include>
 	</include>
 
