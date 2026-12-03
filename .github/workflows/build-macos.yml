@@ -41,6 +41,14 @@ jobs:
 
       - name: Inspect Xcode & install host build tools
         run: |
+          ls -d /Applications/Xcode*.app || true
+          for xc in /Applications/Xcode_16.2.app /Applications/Xcode_16.1.app /Applications/Xcode_15.4.app; do
+            if [ -d "$xc" ]; then
+              echo "Selecting compatible Xcode: $xc"
+              sudo xcode-select -s "$xc/Contents/Developer"
+              break
+            fi
+          done
           xcode-select -p
           xcodebuild -version
           xcrun --sdk macosx --show-sdk-version
@@ -63,6 +71,10 @@ jobs:
       - name: Configure & build Kodi depends (${{ matrix.arch }})
         run: |
           mkdir -p ~/xbmc-tarballs ~/xbmc-depends
+          EXTRA_FLAGS=""
+          if echo "int main(){return 0;}" | clang -fno-define-target-os-macros -x c -c - -o /dev/null 2>/dev/null; then
+            EXTRA_FLAGS="--with-target-cflags=-fno-define-target-os-macros --with-target-cxxflags=-fno-define-target-os-macros"
+          fi
           cd tools/depends
           ./bootstrap
           ./configure \
@@ -70,7 +82,8 @@ jobs:
             --host=${{ matrix.host }} \
             --with-platform=macos \
             --prefix=$HOME/xbmc-depends \
-            --enable-debug=no
+            --enable-debug=no \
+            $EXTRA_FLAGS
           make -j$(sysctl -n hw.ncpu)
 
       - name: Configure & build Kodi-Bw (${{ matrix.arch }})

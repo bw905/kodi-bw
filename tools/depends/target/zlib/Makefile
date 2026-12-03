@@ -7,6 +7,9 @@ DEPS = ../../Makefile.include Makefile ZLIB-VERSION ../../download-files.include
 # configuration settings
 CMAKE_OPTIONS=-DCMAKE_INSTALL_PREFIX=$(PREFIX) \
               -DINSTALL_PKGCONFIG_DIR=$(PREFIX)/lib/pkgconfig
+ifeq ($(OS),osx)
+  CMAKE_OPTIONS += -DCMAKE_C_FLAGS="$(CFLAGS) -Dfdopen=fdopen"
+endif
 
 LIBDYLIB=$(PLATFORM)/build/$(BYPRODUCT)
 
