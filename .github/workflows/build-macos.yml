@@ -1,0 +1,125 @@
+name: Build Kodi-Bw macOS DMGs
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to attach DMGs to (e.g. v2.5.2). Leave empty to only upload workflow artifacts."
+        required: false
+        default: "v2.5.2"
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-macos:
+    name: Build macOS (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: macos-15-intel
+            host: x86_64-apple-darwin
+          - arch: arm64
+            runner: macos-15
+            host: aarch64-apple-darwin
+
+    steps:
+      - name: Checkout Kodi-Bw (Omega)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Inspect Xcode & install host build tools
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-version
+          brew install autoconf automake libtool pkg-config gawk coreutils ccache xz || true
+
+      - name: Cache xbmc-tarballs (${{ matrix.arch }})
+        uses: actions/cache@v4
+        with:
+          path: ~/xbmc-tarballs
+          key: kodi-omega-macos-tarballs-v1
+
+      - name: Cache ccache (${{ matrix.arch }})
+        uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: kodi-bw-macos-ccache-${{ matrix.arch }}-${{ github.sha }}
+          restore-keys: |
+            kodi-bw-macos-ccache-${{ matrix.arch }}-
+
+      - name: Configure & build Kodi depends (${{ matrix.arch }})
+        run: |
+          mkdir -p ~/xbmc-tarballs ~/xbmc-depends
+          cd tools/depends
+          ./bootstrap
+          ./configure \
+            --with-tarballs=$HOME/xbmc-tarballs \
+            --host=${{ matrix.host }} \
+            --with-platform=macos \
+            --prefix=$HOME/xbmc-depends \
+            --enable-debug=no
+          make -j$(sysctl -n hw.ncpu)
+
+      - name: Configure & build Kodi-Bw (${{ matrix.arch }})
+        run: |
+          mkdir -p $HOME/kodi-build
+          make -C tools/depends/target/cmakebuildsys BUILD_DIR=$HOME/kodi-build
+          make -C $HOME/kodi-build -j$(sysctl -n hw.ncpu)
+
+      - name: Package & ad-hoc sign macOS DMG (${{ matrix.arch }})
+        run: |
+          make -C $HOME/kodi-build dmg
+          DMG=$(ls -1 $HOME/kodi-build/tools/darwin/packaging/osx/*.dmg | head -n 1)
+          test -n "$DMG"
+          echo "Built DMG: $DMG"
+          mkdir -p dist
+          cp "$DMG" "dist/Kodi-Bw-macOS-${{ matrix.arch }}.dmg"
+          shasum -a 256 "dist/Kodi-Bw-macOS-${{ matrix.arch }}.dmg" > "dist/Kodi-Bw-macOS-${{ matrix.arch }}.dmg.sha256"
+
+      - name: Upload macOS DMG artifact (${{ matrix.arch }})
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kodi-Bw-macOS-${{ matrix.arch }}
+          path: |
+            dist/Kodi-Bw-macOS-${{ matrix.arch }}.dmg
+            dist/Kodi-Bw-macOS-${{ matrix.arch }}.dmg.sha256
+          retention-days: 30
+
+  publish-release:
+    name: Attach macOS DMGs to Release
+    needs: build-macos
+    if: github.event_name == 'push' || inputs.release_tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download macOS x86_64 DMG
+        uses: actions/download-artifact@v4
+        with:
+          name: Kodi-Bw-macOS-x86_64
+          path: release_assets
+
+      - name: Download macOS arm64 DMG
+        uses: actions/download-artifact@v4
+        with:
+          name: Kodi-Bw-macOS-arm64
+          path: release_assets
+
+      - name: Attach to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'push' && github.ref_name || inputs.release_tag }}
+          files: release_assets/*

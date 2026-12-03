@@ -105,17 +105,14 @@ set WORKSPACE=%base_dir%\kodi-build.%TARGET_PLATFORM%
   Echo .cpp\>>exclude.txt
   Echo .exp\>>exclude.txt
   Echo .lib\>>exclude.txt
-  rem Exclude userdata files
+  rem Exclude userdata files (keep Kodi-Bw guisettings.xml, sources.xml, and addon_data)
   Echo userdata\advancedsettings.xml>>exclude.txt
-  Echo userdata\guisettings.xml>>exclude.txt
   Echo userdata\mediasources.xml>>exclude.txt
   Echo userdata\ModeLines_template.xml>>exclude.txt
   Echo userdata\passwords.xml>>exclude.txt
   Echo userdata\profiles.xml>>exclude.txt
-  Echo userdata\sources.xml>>exclude.txt
   Echo userdata\upnpserver.xml>>exclude.txt
   rem Exclude userdata folders
-  Echo userdata\addon_data\>>exclude.txt
   Echo userdata\cache\>>exclude.txt
   Echo userdata\database\>>exclude.txt
   Echo userdata\playlists\>>exclude.txt

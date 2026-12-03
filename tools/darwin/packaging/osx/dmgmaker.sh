@@ -30,13 +30,17 @@ xcrun SetFile -a V "$destBackgroundPath"
 # volume icon attribute must be set on the mounted DMG
 dmgFileTemp="$(mktemp -t "$appName").dmg"
 hdiutil create -fs HFS+ -format UDRW -volname "$appName" -srcfolder "$tempDir" "$dmgFileTemp"
+sleep 2
 # deviceHandle is /dev/disk<number>
 deviceHandle=$(hdiutil attach -readwrite -noverify -noautoopen "$dmgFileTemp" \
   | fgrep GUID_partition_scheme | awk -F '[[:space:]]' '{print $1}')
 xcrun SetFile -a C "/Volumes/$appName"
 
 # compress DMG
-diskutil eject "$deviceHandle"
+sync
+sleep 2
+diskutil eject "$deviceHandle" || hdiutil detach "$deviceHandle" -force
+sleep 2
 hdiutil convert "$dmgFileTemp" -format ULFO -o "$dmgPath"
 
 rm -rf "$dmgFileTemp" "$tempDir"
