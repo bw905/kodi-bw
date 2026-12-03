@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-	<onload>ReplaceWindow($INFO[System.StartupWindow])</onload>
-	<controls />
+	<onload condition="Skin.HasSetting(bwbuild.setup_done)">ReplaceWindow($INFO[System.StartupWindow])</onload>
+	<onload condition="!Skin.HasSetting(bwbuild.setup_done)">RunScript(service.bwbuild.setup,wizard)</onload>
+	<controls>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture>special://xbmc/media/splash.jpg</texture>
+			<aspectratio>scale</aspectratio>
+		</control>
+		<control type="image">
+			<left>0</left>
+			<top>0</top>
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="AA0A0E17">colors/white.png</texture>
+		</control>
+	</controls>
 </window>

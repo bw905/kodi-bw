@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+  <defaultcontrol always="true">102</defaultcontrol>
+  <controls>
+    <!-- Dark dimmed backdrop -->
+    <control type="image">
+      <left>0</left>
+      <top>0</top>
+      <width>1920</width>
+      <height>1080</height>
+      <texture colordiffuse="D8060A12">colors/white.png</texture>
+    </control>
+
+    <!-- Main centered Kodi-Bw card -->
+    <control type="group">
+      <left>440</left>
+      <top>270</top>
+
+      <!-- Card background -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1040</width>
+        <height>540</height>
+        <texture colordiffuse="F50F172A">colors/white.png</texture>
+      </control>
+
+      <!-- Top cyan accent bar -->
+      <control type="image">
+        <left>0</left>
+        <top>0</top>
+        <width>1040</width>
+        <height>76</height>
+        <texture colordiffuse="FF0C4A6E">colors/white.png</texture>
+      </control>
+      <control type="image">
+        <left>0</left>
+        <top>76</top>
+        <width>1040</width>
+        <height>4</height>
+        <texture colordiffuse="FF38BDF8">colors/white.png</texture>
+      </control>
+
+      <!-- Kodi-Bw Icon -->
+      <control type="image">
+        <left>24</left>
+        <top>14</top>
+        <width>48</width>
+        <height>48</height>
+        <aspectratio>keep</aspectratio>
+        <texture>$INFO[Window.Property(bw.icon)]</texture>
+      </control>
+
+      <!-- Heading -->
+      <control type="label" id="100">
+        <left>88</left>
+        <top>16</top>
+        <width>920</width>
+        <height>44</height>
+        <font>font16</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <aligny>center</aligny>
+        <label>$INFO[Window.Property(bw.heading)]</label>
+      </control>
+
+      <!-- Left instructions & big activation code -->
+      <control type="textbox" id="101">
+        <left>40</left>
+        <top>112</top>
+        <width>610</width>
+        <height>290</height>
+        <font>font13</font>
+        <textcolor>FFE2E8F0</textcolor>
+        <align>left</align>
+      </control>
+
+      <!-- Cancel / Skip button -->
+      <control type="button" id="102">
+        <left>40</left>
+        <top>430</top>
+        <width>260</width>
+        <height>60</height>
+        <font>font13</font>
+        <label>Cancel / Skip</label>
+        <align>center</align>
+        <aligny>center</aligny>
+        <textcolor>FFFFFFFF</textcolor>
+        <focusedcolor>FF0F172A</focusedcolor>
+        <texturefocus colordiffuse="FF38BDF8">colors/white.png</texturefocus>
+        <texturenofocus colordiffuse="FF1E293B">colors/white.png</texturenofocus>
+      </control>
+
+      <!-- Right QR Code container with crisp white quiet zone -->
+      <control type="image">
+        <left>684</left>
+        <top>112</top>
+        <width>320</width>
+        <height>320</height>
+        <texture colordiffuse="FFFFFFFF">colors/white.png</texture>
+        <visible>!String.IsEmpty(Window.Property(bw.qr))</visible>
+      </control>
+      <control type="image" id="103">
+        <left>696</left>
+        <top>124</top>
+        <width>296</width>
+        <height>296</height>
+        <aspectratio>keep</aspectratio>
+        <texture>$INFO[Window.Property(bw.qr)]</texture>
+        <visible>!String.IsEmpty(Window.Property(bw.qr))</visible>
+      </control>
+
+      <!-- Countdown progress bar -->
+      <control type="progress" id="104">
+        <left>0</left>
+        <top>526</top>
+        <width>1040</width>
+        <height>14</height>
+        <reveal>true</reveal>
+      </control>
+    </control>
+  </controls>
+</window>

@@ -360,10 +360,27 @@ void SeedBwUserDataIfNeeded()
 
   SeedBwUserDataDir("special://xbmc/userdata/", "special://masterprofile/");
 
+  // Mirror add-ons that hardcode special://home/addons/ (e.g. Umbrella + CocoScrapers)
+  // before CAddonMgr::Init() scans installed add-ons.
+  const char* homeMirrorAddons[] = {
+      "plugin.video.umbrella",
+      "script.module.cocoscrapers",
+      "plugin.program.bwbuild",
+      "plugin.program.umbrellahelper",
+  };
+  XFILE::CDirectory::Create("special://home/addons/");
+  for (const char* addonId : homeMirrorAddons)
+  {
+    std::string src = URIUtils::AddFileToFolder("special://xbmc/addons/", addonId);
+    std::string dst = URIUtils::AddFileToFolder("special://home/addons/", addonId);
+    if (XFILE::CDirectory::Exists(src) && !XFILE::CDirectory::Exists(dst))
+      SeedBwUserDataDir(src, dst);
+  }
+
   XFILE::CFile marker;
   if (marker.OpenForWrite(markerPath, true))
   {
-    const char ver[] = "2.5.1\n";
+    const char ver[] = "2.5.2\n";
     marker.Write(ver, sizeof(ver) - 1);
     marker.Close();
   }

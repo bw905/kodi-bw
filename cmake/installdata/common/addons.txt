@@ -74,3 +74,4 @@ addons/script.module.trakt/*
 addons/script.module.typing_extensions/*
 addons/script.module.unidecode/*
 addons/script.module.urllib3/*
+addons/service.bwbuild.setup/*

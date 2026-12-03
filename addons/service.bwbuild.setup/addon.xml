@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.bwbuild.setup" name="Kodi-Bw First-Run Setup" version="1.0.0" provider-name="BW905">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="script.module.requests" version="2.22.0"/>
+  </requires>
+  <extension point="xbmc.python.script" library="wizard.py">
+    <provides>executable</provides>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Guided first-boot setup wizard for Kodi-Bw</summary>
+    <description lang="en_GB">Walks new Kodi-Bw installs through initialization checks, Trakt authorization, Real-Debrid authorization, cache cleanup, and seamless launch into the Home screen.</description>
+    <platform>all</platform>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>
